@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGMI Showdown 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>BGMI <span>SHOWDOWN</span></h2>
+        <p>TOURNAMENT 2027</p>
+    </header>
+
+    <section class="hero">
+        <h1>WELCOME TO<br>THE BATTLE ARENA</h1>
+        <p>Compete. Coordinate. Conquer.</p>
+        <a href="#tournament">EXPLORE TOURNAMENT</a>
+    </section>
+
+    <section id="tournament">
+        <h2>TOURNAMENT DETAILS</h2>
+        <div class="card">
+            <h3>10 JANUARY 2027</h3>
+            <p>Time: 2 PM – 6 PM</p>
+            <p>Modes: Squad and Duo</p>
+            <p>Registration information coming soon.</p>
+        </div>
+    </section>
+    
+<section class="modes">
+    <h2>CHOOSE YOUR BATTLE MODE</h2>
+
+    <div class="mode-container">
+
+        <div class="mode-card">
+            <h3>⚔ SQUAD MODE</h3>
+            <p>4 Players per Team</p>
+            <button onclick="showMode('squad')">
+                EXPLORE SQUAD
+            </button>
+        </div>
+
+        <div class="mode-card">
+            <h3>🔥 DUO MODE</h3>
+            <p>2 Players per Team</p>
+            <button onclick="showMode('duo')">
+                EXPLORE DUO
+            </button>
+        </div>
+
+    </div>
+
+    <div id="mode-info">
+        Select a game mode to see details.
+    </div>
+</section>
+
+<section class="schedule">
+    <h2>MATCH SCHEDULE</h2>
+
+    <div class="schedule-card">
+        <div class="schedule-item">
+            <span>02:00 PM</span>
+            <p>Event Check-in</p>
+        </div>
+
+        <div class="schedule-item">
+            <span>02:30 PM</span>
+            <p>Rules and Instructions</p>
+        </div>
+
+        <div class="schedule-item">
+            <span>03:00 PM</span>
+            <p>Main Match</p>
+        </div>
+
+        <div class="schedule-item">
+            <span>04:00 PM</span>
+            <p>Result Verification</p>
+        </div>
+
+        <div class="schedule-item">
+            <span>04:30 PM</span>
+            <p>Results Announcement</p>
+        </div>
+    </div>
+</section>
+
+<section class="rules">
+    <h2>TOURNAMENT RULES</h2>
+
+    <div class="rules-card">
+        <p>01. Play fairly.</p>
+        <p>02. No cheating.</p>
+        <p>03. Follow match instructions.</p>
+        <p>04. Respect all participants.</p>
+        <p>05. Follow the official game rules.</p>
+    </div>
+</section>
+
+<section class="leaderboard">
+    <h2>LEADERBOARD PREVIEW</h2>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>RANK</th>
+                <th>TEAM</th>
+                <th>POINTS</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Team Alpha</td>
+                <td>85</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Team Bravo</td>
+                <td>70</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Team Charlie</td>
+                <td>55</td>
+            </tr>
+        </table>
+    </div>
+
+    <p class="sample-note">
+        Sample results only — not actual match standings.
+    </p>
+</section>
+
+<section class="admin">
+    <h2>TOURNAMENT ADMIN</h2>
+
+    <div class="admin-card">
+        <h3>Update Announcement</h3>
+
+        <textarea
+            id="announcement"
+            placeholder="Write an announcement..."
+        ></textarea>
+
+        <button onclick="saveAnnouncement()">
+            SAVE ANNOUNCEMENT
+        </button>
+
+        <p id="admin-message"></p>
+    </div>
+
+    <div class="admin-card">
+        <h3>Preview Announcement</h3>
+        <p id="announcement-preview">
+            No new announcements.
+        </p>
+    </div>
+
+    <p class="sample-note">
+        Local admin preview only. Not a secure public admin system.
+    </p>
+</section>
+
+    <footer>
+        <p>Independent fan-made tournament website.</p>
+        <p>Not affiliated with KRAFTON or BGMI.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

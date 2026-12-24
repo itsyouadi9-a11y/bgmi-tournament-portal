@@ -1,0 +1,271 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #10141c;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #080b10;
+    padding: 22px 15px;
+    text-align: center;
+    border-bottom: 2px solid #f5a623;
+}
+
+header h2 {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+header span {
+    color: #f5a623;
+}
+
+header p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.hero {
+    min-height: 420px;
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #202b3b,
+        #10141c
+    );
+}
+
+.hero h1 {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #f5a623;
+    color: #111;
+    padding: 15px 22px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+#tournament {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+#tournament h2 {
+    color: #f5a623;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #202a37;
+    padding: 30px 15px;
+    border: 1px solid #f5a623;
+    border-radius: 12px;
+    max-width: 400px;
+    margin: auto;
+    line-height: 2.2;
+}
+
+.card h3 {
+    color: #f5a623;
+}
+
+footer {
+    background: #080b10;
+    text-align: center;
+    padding: 25px 10px;
+    color: #999;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.modes {
+    padding: 50px 20px;
+    text-align: center;
+    background: #151b25;
+}
+
+.modes h2 {
+    color: #f5a623;
+    margin-bottom: 30px;
+}
+
+.mode-container {
+    display: grid;
+    gap: 20px;
+    max-width: 450px;
+    margin: auto;
+}
+
+.mode-card {
+    background: #222d3a;
+    padding: 30px 15px;
+    border: 1px solid #f5a623;
+    border-radius: 12px;
+}
+
+.mode-card h3 {
+    color: #f5a623;
+    margin-bottom: 15px;
+}
+
+.mode-card p {
+    margin-bottom: 20px;
+}
+
+.mode-card button {
+    background: #f5a623;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+#mode-info {
+    margin: 25px auto 0;
+    color: white;
+    max-width: 450px;
+}
+
+.schedule,
+.rules,
+.leaderboard {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.schedule h2,
+.rules h2,
+.leaderboard h2 {
+    color: #f5a623;
+    margin-bottom: 25px;
+}
+
+.schedule-card,
+.rules-card {
+    background: #202a37;
+    border: 1px solid #f5a623;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 450px;
+    margin: auto;
+}
+
+.schedule-item {
+    padding: 15px;
+    border-bottom: 1px solid #46515c;
+}
+
+.schedule-item:last-child {
+    border-bottom: none;
+}
+
+.schedule-item span {
+    color: #f5a623;
+    font-weight: bold;
+}
+
+.schedule-item p {
+    margin-top: 8px;
+}
+
+.rules-card p {
+    padding: 10px;
+    text-align: left;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+    border-collapse: collapse;
+    background: #202a37;
+}
+
+th, td {
+    padding: 15px 8px;
+    border: 1px solid #46515c;
+}
+
+th {
+    color: #f5a623;
+}
+
+.sample-note {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.admin {
+    padding: 45px 20px;
+    text-align: center;
+    background: #151b25;
+}
+
+.admin h2 {
+    color: #f5a623;
+    margin-bottom: 25px;
+}
+
+.admin-card {
+    background: #222d3a;
+    border: 1px solid #f5a623;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+.admin-card h3 {
+    color: #f5a623;
+    margin-bottom: 15px;
+}
+
+.admin textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    background: #10141c;
+    color: white;
+    border: 1px solid #f5a623;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.admin button {
+    padding: 12px 18px;
+    background: #f5a623;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+#admin-message {
+    margin-top: 12px;
+    color: #69db91;
+}
