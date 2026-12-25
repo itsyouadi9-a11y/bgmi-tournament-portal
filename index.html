@@ -45,15 +45,15 @@
                     <div><strong id="countdown-minutes">--</strong><span>MIN</span></div>
                     <div><strong id="countdown-seconds">--</strong><span>SEC</span></div>
                 </div>
-                <p class="event-date">10 JAN 2027 <span>•</span> 2:00 PM – 6:00 PM IST</p>
-                <p class="panel-note">Match details and updates will be posted here.</p>
+                <p class="event-date" id="event-date-label">10 JAN 2027 <span>•</span> 2:00 PM – 6:00 PM IST</p>
+                <p class="panel-note" id="event-config-status">Countdown uses the configured tournament time.</p>
             </div>
             <div class="hero-grid" aria-hidden="true"></div>
         </section>
 
         <section class="event-strip" id="tournament" aria-label="Tournament overview">
-            <div><span class="strip-label">DATE</span><strong>10 JANUARY 2027</strong></div>
-            <div><span class="strip-label">TIME</span><strong>2 PM – 6 PM IST</strong></div>
+            <div><span class="strip-label">DATE</span><strong id="tournament-date">10 JANUARY 2027</strong></div>
+            <div><span class="strip-label">TIME</span><strong id="tournament-hours">2 PM – 6 PM IST</strong></div>
             <div><span class="strip-label">FORMATS</span><strong>SQUAD + DUO</strong></div>
             <div><span class="strip-label">ENTRY</span><strong>FREE TO ENTER</strong></div>
         </section>
@@ -84,13 +84,9 @@
                     <div><p class="eyebrow">SAVE THE TIMELINE</p><h2>EVENT <span>SCHEDULE</span></h2></div>
                     <p>All times shown in India Standard Time (IST).</p>
                 </div>
-                <div class="schedule-list">
-                    <article class="schedule-item"><time>02:00 PM</time><div><h3>Event check-in</h3><p>Confirm your team is ready to play.</p></div><span class="schedule-step">01</span></article>
-                    <article class="schedule-item"><time>02:30 PM</time><div><h3>Rules and instructions</h3><p>Review match details and tournament rules.</p></div><span class="schedule-step">02</span></article>
-                    <article class="schedule-item"><time>03:00 PM</time><div><h3>Main match</h3><p>Squad and Duo match information will be announced.</p></div><span class="schedule-step">03</span></article>
-                    <article class="schedule-item"><time>04:00 PM</time><div><h3>Result verification</h3><p>Match results are checked before publication.</p></div><span class="schedule-step">04</span></article>
-                    <article class="schedule-item"><time>04:30 PM</time><div><h3>Results announcement</h3><p>Verified results will be shared after review.</p></div><span class="schedule-step">05</span></article>
-                </div>
+                <div class="schedule-list" id="schedule-list"></div>
+                <p class="section-footnote" id="schedule-status" role="status" aria-live="polite">Loading schedule…</p>
+                <button class="button button-outline" id="schedule-retry" type="button" onclick="loadSchedule()" hidden>RETRY SCHEDULE</button>
             </div>
         </section>
 
@@ -115,12 +111,12 @@
                 </div>
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th scope="col">RANK</th><th scope="col">TEAM</th><th scope="col">MATCHES</th><th scope="col">PLACEMENT</th><th scope="col">KILLS</th><th scope="col">TOTAL</th></tr></thead>
+                        <thead><tr><th scope="col">RANK</th><th scope="col">TEAM ID</th><th scope="col">TEAM</th><th scope="col">MATCHES</th><th scope="col">PLACEMENT</th><th scope="col">KILLS</th><th scope="col">TOTAL</th><th scope="col">HISTORY</th></tr></thead>
                         <tbody id="leaderboard-body"></tbody>
                     </table>
                 </div>
                 <p class="section-footnote" id="leaderboard-status" role="status" aria-live="polite">Loading live standings…</p>
-                <button class="button button-outline" id="leaderboard-retry" type="button" onclick="loadLeaderboard()" hidden>RETRY</button>
+                <button class="button button-outline" id="leaderboard-retry" type="button" onclick="loadLeaderboard()" hidden>RETRY LEADERBOARD</button>
                 <p class="section-footnote">Only results marked verified by a tournament administrator appear here. Unverified and sample scores are not displayed as live standings.</p>
             </div>
         </section>
@@ -128,23 +124,12 @@
         <section class="content-section section-shell" id="updates">
             <div class="section-heading">
                 <div><p class="eyebrow">WHAT'S HAPPENING</p><h2>TOURNAMENT <span>UPDATES</span></h2></div>
-                <span class="badge badge-local">LOCAL PREVIEW ONLY</span>
+                <span class="badge badge-local">ADMIN-PUBLISHED UPDATES</span>
             </div>
-            <div class="updates-grid">
-                <article class="update-card"><span class="update-icon" aria-hidden="true">!</span><div><h3>Stay tuned</h3><p>Schedule changes and important match notices will be shared here.</p><small>ANNOUNCEMENTS</small></div></article>
-                <article class="update-card"><span class="update-icon" aria-hidden="true">◎</span><div><h3>Registration is open</h3><p>Submit your team details using the registration form.</p><a class="inline-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdBRbHuNW-BnVBuFQzCCVItr8xvBpSfuq_NktHjSHE7GS2kHA/viewform?usp=preview" target="_blank" rel="noopener noreferrer">Open registration form ↗</a></div></article>
-            </div>
-            <div class="local-admin">
-                <details>
-                    <summary>Local announcement preview tools</summary>
-                    <p class="section-footnote">For demonstration only: this saves text in this browser on this device. It is not authenticated, shared, or a secure public admin dashboard.</p>
-                    <label for="announcement">Draft announcement</label>
-                    <textarea id="announcement" placeholder="Write a local preview announcement..."></textarea>
-                    <button class="button button-outline" type="button" onclick="saveAnnouncement()">SAVE LOCAL PREVIEW</button>
-                    <p id="admin-message" role="status" aria-live="polite"></p>
-                    <p id="announcement-preview">No local preview announcement.</p>
-                </details>
-            </div>
+            <div class="updates-grid" id="announcements-list"></div>
+            <p class="section-footnote" id="announcements-status" role="status" aria-live="polite">Loading announcements…</p>
+            <button class="button button-outline" id="announcements-retry" type="button" onclick="loadAnnouncements()" hidden>RETRY UPDATES</button>
+            <article class="update-card registration-card"><span class="update-icon" aria-hidden="true">◎</span><div><h3>Registration is open</h3><p>Submit your team details using the registration form.</p><a class="inline-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdBRbHuNW-BnVBuFQzCCVItr8xvBpSfuq_NktHjSHE7GS2kHA/viewform?usp=preview" target="_blank" rel="noopener noreferrer">Open registration form ↗</a></div></article>
         </section>
 
         <section class="contact-band" id="contact">
