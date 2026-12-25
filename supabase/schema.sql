@@ -148,7 +148,10 @@ grant insert, update, delete on public.teams, public.matches, public.scoring_set
 revoke insert, update, delete on public.teams, public.matches, public.scoring_settings, public.match_results, public.admin_users, public.announcements, public.schedule_items, public.tournament_settings from anon;
 grant select on public.admin_users to authenticated;
 
-create or replace view public.leaderboard
+-- Drop first because CREATE OR REPLACE cannot change existing view column types.
+drop view if exists public.leaderboard;
+
+create view public.leaderboard
 with (security_invoker = true)
 as
 select
