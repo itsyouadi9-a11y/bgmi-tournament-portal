@@ -84,6 +84,7 @@ select
 from public.teams as t
 cross join public.scoring_settings as s
 left join public.match_results as r on r.team_id = t.id and r.is_verified = true
-group by t.id, t.team_name, t.team_code, t.mode, s.kill_points, s.placement_points;
+group by t.id, t.team_name, t.team_code, t.mode, s.kill_points, s.placement_points
+having count(r.id) > 0;
 
 grant select on public.leaderboard to anon, authenticated;
