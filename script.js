@@ -5,21 +5,6 @@ const TOURNAMENT = {
     endsAt: "2027-01-10T18:00:00+05:30"
 };
 
-function showMode(mode) {
-    const info = document.getElementById("mode-info");
-    const details = {
-        squad: ["SQUAD MODE", "Four players per team. Final match format, eligibility details, and scoring rules will be announced before the tournament."],
-        duo: ["DUO MODE", "Two players per team. Final match format, eligibility details, and scoring rules will be announced before the tournament."]
-    };
-    if (!info || !details[mode]) return;
-
-    const heading = document.createElement("h3");
-    heading.textContent = details[mode][0];
-    const description = document.createElement("p");
-    description.textContent = details[mode][1];
-    info.replaceChildren(heading, description);
-}
-
 function configuredSupabaseClient() {
     const config = window.SUPABASE_CONFIG;
     if (!config || !config.url || !config.anonKey || config.url.includes("YOUR_PROJECT") || config.anonKey.includes("YOUR_")) return null;
@@ -94,7 +79,7 @@ async function loadTournamentTimes() {
     const status = document.getElementById("event-config-status");
     const client = configuredSupabaseClient();
     if (!client) {
-        if (status) status.textContent = "Showing the default event time; connect Supabase to manage it online.";
+        if (status) status.textContent = "Showing the default event time; online schedule management is planned for the final setup step.";
         return;
     }
     try {
@@ -207,7 +192,7 @@ function renderSchedule(items) {
     const list = document.getElementById("schedule-list");
     if (!list) return;
     if (!items.length) {
-        setStatus("schedule-status", "schedule-retry", "No published schedule items yet.", "empty");
+        setStatus("schedule-status", "schedule-retry", "No online schedule is published yet; showing the provisional timetable.", "empty");
         return;
     }
 
@@ -237,11 +222,10 @@ function renderSchedule(items) {
 async function loadSchedule() {
     const list = document.getElementById("schedule-list");
     if (!list) return;
-    list.replaceChildren();
-    setStatus("schedule-status", "schedule-retry", "Loading schedule…", "loading");
+    setStatus("schedule-status", "schedule-retry", "Checking for an official online schedule…", "loading");
     const client = configuredSupabaseClient();
     if (!client) {
-        setStatus("schedule-status", "schedule-retry", "Supabase is not configured; published schedule items will appear here after setup.", "unconfigured");
+        setStatus("schedule-status", "schedule-retry", "Provisional timetable shown; online schedule management is planned for the final setup step.", "unconfigured");
         return;
     }
     try {
@@ -254,7 +238,7 @@ async function loadSchedule() {
         renderSchedule(data || []);
     } catch (error) {
         console.error("Schedule request failed:", error);
-        setStatus("schedule-status", "schedule-retry", "Unable to load the schedule. Check Supabase setup or connection, then retry.", "error");
+        setStatus("schedule-status", "schedule-retry", "Unable to load the official schedule. The provisional timetable remains visible; retry after setup.", "error");
     }
 }
 
@@ -262,7 +246,7 @@ function renderAnnouncements(items) {
     const list = document.getElementById("announcements-list");
     if (!list) return;
     if (!items.length) {
-        setStatus("announcements-status", "announcements-retry", "No announcements have been published yet.", "empty");
+        setStatus("announcements-status", "announcements-retry", "No administrator announcements have been published yet.", "empty");
         return;
     }
 
@@ -291,11 +275,10 @@ function renderAnnouncements(items) {
 async function loadAnnouncements() {
     const list = document.getElementById("announcements-list");
     if (!list) return;
-    list.replaceChildren();
-    setStatus("announcements-status", "announcements-retry", "Loading announcements…", "loading");
+    setStatus("announcements-status", "announcements-retry", "Checking for administrator announcements…", "loading");
     const client = configuredSupabaseClient();
     if (!client) {
-        setStatus("announcements-status", "announcements-retry", "Supabase is not configured; published announcements will appear here after setup.", "unconfigured");
+        setStatus("announcements-status", "announcements-retry", "No public announcements yet; online publishing is planned for the final setup step.", "unconfigured");
         return;
     }
     try {

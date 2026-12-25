@@ -20,6 +20,7 @@
             <a href="#schedule">Schedule</a>
             <a href="#leaderboard">Leaderboard</a>
             <a href="#updates">Updates</a>
+            <a href="#contact">Contact</a>
         </nav>
         <a class="button button-small" href="https://docs.google.com/forms/d/e/1FAIpQLSdBRbHuNW-BnVBuFQzCCVItr8xvBpSfuq_NktHjSHE7GS2kHA/viewform?usp=preview" target="_blank" rel="noopener noreferrer">Register <span aria-hidden="true">↗</span></a>
     </header>
@@ -46,7 +47,7 @@
                     <div><strong id="countdown-seconds">--</strong><span>SEC</span></div>
                 </div>
                 <p class="event-date" id="event-date-label">10 JAN 2027 <span>•</span> 2:00 PM – 6:00 PM IST</p>
-                <p class="panel-note" id="event-config-status">Countdown uses the configured tournament time.</p>
+                <p class="panel-note" id="event-config-status">Showing the default event time; online schedule management is planned for the final setup step.</p>
             </div>
             <div class="hero-grid" aria-hidden="true"></div>
         </section>
@@ -61,31 +62,54 @@
         <section class="content-section section-shell" id="modes">
             <div class="section-heading">
                 <div><p class="eyebrow">PICK YOUR FIRETEAM</p><h2>CHOOSE YOUR <span>BATTLE MODE</span></h2></div>
-                <p>Two ways to compete. Find your team and get ready.</p>
+                <p>Separate formats, shared fair-play standards. Open a card for the current details.</p>
             </div>
             <div class="mode-grid">
                 <article class="mode-card squad-card">
                     <span class="mode-number">01 / TEAM PLAY</span><h3>SQUAD</h3><p class="mode-size">4 <span>PLAYERS PER TEAM</span></p>
                     <p>Coordinate your drop, communicate under pressure, and fight as one.</p>
-                    <button class="button button-outline" type="button" aria-controls="mode-info" onclick="showMode('squad')">SQUAD DETAILS <span aria-hidden="true">→</span></button>
+                    <details class="mode-details">
+                        <summary class="button button-outline">SQUAD FORMAT &amp; RULES <span aria-hidden="true">⌄</span></summary>
+                        <div class="mode-detail-content">
+                            <h4>Match format</h4><p>Four players per team. Match count and room instructions will be confirmed by the organizers.</p>
+                            <h4>Rules and eligibility</h4><p>Play fairly, follow organizer instructions, and respect all participants. Official eligibility criteria have not been published; check the form and announcements. Do not assume age or region requirements.</p>
+                            <h4>Scoring</h4><p>Placement and kill points are not confirmed yet. The official scoring table will be announced before matches.</p>
+                            <h4>Schedule and registration</h4><p>Use the provisional event schedule below. The registration form is linked; confirm current availability with the organizers.</p>
+                            <a class="inline-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdBRbHuNW-BnVBuFQzCCVItr8xvBpSfuq_NktHjSHE7GS2kHA/viewform?usp=preview" target="_blank" rel="noopener noreferrer">Open team registration form ↗</a>
+                        </div>
+                    </details>
                 </article>
                 <article class="mode-card duo-card">
                     <span class="mode-number">02 / DUO PLAY</span><h3>DUO</h3><p class="mode-size">2 <span>PLAYERS PER TEAM</span></p>
                     <p>Pair up, cover each other, and make every decision count.</p>
-                    <button class="button button-outline" type="button" aria-controls="mode-info" onclick="showMode('duo')">DUO DETAILS <span aria-hidden="true">→</span></button>
+                    <details class="mode-details">
+                        <summary class="button button-outline">DUO FORMAT &amp; RULES <span aria-hidden="true">⌄</span></summary>
+                        <div class="mode-detail-content">
+                            <h4>Match format</h4><p>Two players per team. Match count and room instructions will be confirmed by the organizers.</p>
+                            <h4>Rules and eligibility</h4><p>Play fairly, follow organizer instructions, and respect all participants. Official eligibility criteria have not been published; check the form and announcements. Do not assume age or region requirements.</p>
+                            <h4>Scoring</h4><p>Placement and kill points are not confirmed yet. The official scoring table will be announced before matches.</p>
+                            <h4>Schedule and registration</h4><p>Use the provisional event schedule below. The registration form is linked; confirm current availability with the organizers.</p>
+                            <a class="inline-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdBRbHuNW-BnVBuFQzCCVItr8xvBpSfuq_NktHjSHE7GS2kHA/viewform?usp=preview" target="_blank" rel="noopener noreferrer">Open team registration form ↗</a>
+                        </div>
+                    </details>
                 </article>
             </div>
-            <div class="mode-info" id="mode-info" aria-live="polite"><p>Select a mode to view its format and registration notes.</p></div>
         </section>
 
         <section class="schedule-section" id="schedule">
             <div class="section-shell">
                 <div class="section-heading">
-                    <div><p class="eyebrow">SAVE THE TIMELINE</p><h2>EVENT <span>SCHEDULE</span></h2></div>
-                    <p>All times shown in India Standard Time (IST).</p>
+                    <div><p class="eyebrow">PROVISIONAL TIMELINE</p><h2>EVENT <span>SCHEDULE</span></h2></div>
+                    <p>Times shown in India Standard Time (IST). Organizers may revise this schedule.</p>
                 </div>
-                <div class="schedule-list" id="schedule-list"></div>
-                <p class="section-footnote" id="schedule-status" role="status" aria-live="polite">Loading schedule…</p>
+                <div class="schedule-list" id="schedule-list">
+                    <article class="schedule-item"><time datetime="2027-01-10T14:00:00+05:30">02:00 PM</time><div><h3>Event check-in</h3><p>Confirm your team is ready to play.</p></div><span class="schedule-step">01</span></article>
+                    <article class="schedule-item"><time datetime="2027-01-10T14:30:00+05:30">02:30 PM</time><div><h3>Rules and instructions</h3><p>Review match details and tournament rules.</p></div><span class="schedule-step">02</span></article>
+                    <article class="schedule-item"><time datetime="2027-01-10T15:00:00+05:30">03:00 PM</time><div><h3>Main match</h3><p>Squad and Duo match information will be announced.</p></div><span class="schedule-step">03</span></article>
+                    <article class="schedule-item"><time datetime="2027-01-10T16:00:00+05:30">04:00 PM</time><div><h3>Result verification</h3><p>Match results are checked before publication.</p></div><span class="schedule-step">04</span></article>
+                    <article class="schedule-item"><time datetime="2027-01-10T16:30:00+05:30">04:30 PM</time><div><h3>Results announcement</h3><p>Verified results will be shared after review.</p></div><span class="schedule-step">05</span></article>
+                </div>
+                <p class="section-footnote" id="schedule-status" role="status" aria-live="polite">Provisional timetable; official administrator-published times will replace this when online setup is completed.</p>
                 <button class="button button-outline" id="schedule-retry" type="button" onclick="loadSchedule()" hidden>RETRY SCHEDULE</button>
             </div>
         </section>
@@ -93,13 +117,13 @@
         <section class="content-section section-shell" id="rules">
             <div class="section-heading">
                 <div><p class="eyebrow">PLAY FAIR. PLAY HARD.</p><h2>TOURNAMENT <span>RULES</span></h2></div>
-                <p>Final match-specific rules and scoring details will be shared with participants before play.</p>
+                <p>Mode-specific scoring and eligibility details will be posted when confirmed by the organizers.</p>
             </div>
             <div class="rules-grid">
                 <article><span>01</span><p>Play fairly and do not use cheats or exploits.</p></article>
                 <article><span>02</span><p>Follow match instructions from the organizers.</p></article>
                 <article><span>03</span><p>Respect participants and keep communication sportsmanlike.</p></article>
-                <article><span>04</span><p>Follow applicable game rules and eligibility instructions.</p></article>
+                <article><span>04</span><p>Follow applicable game rules and published eligibility instructions.</p></article>
             </div>
         </section>
 
@@ -117,7 +141,7 @@
                 </div>
                 <p class="section-footnote" id="leaderboard-status" role="status" aria-live="polite">Loading live standings…</p>
                 <button class="button button-outline" id="leaderboard-retry" type="button" onclick="loadLeaderboard()" hidden>RETRY LEADERBOARD</button>
-                <p class="section-footnote">Only results marked verified by a tournament administrator appear here. Unverified and sample scores are not displayed as live standings.</p>
+                <p class="section-footnote">Only results marked verified by a tournament administrator appear here. Unverified and sample scores are not displayed.</p>
             </div>
         </section>
 
@@ -127,19 +151,23 @@
                 <span class="badge badge-local">ADMIN-PUBLISHED UPDATES</span>
             </div>
             <div class="updates-grid" id="announcements-list"></div>
-            <p class="section-footnote" id="announcements-status" role="status" aria-live="polite">Loading announcements…</p>
+            <p class="section-footnote" id="announcements-status" role="status" aria-live="polite">No public announcements are available yet. Published updates will appear here after the final online setup.</p>
             <button class="button button-outline" id="announcements-retry" type="button" onclick="loadAnnouncements()" hidden>RETRY UPDATES</button>
-            <article class="update-card registration-card"><span class="update-icon" aria-hidden="true">◎</span><div><h3>Registration is open</h3><p>Submit your team details using the registration form.</p><a class="inline-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdBRbHuNW-BnVBuFQzCCVItr8xvBpSfuq_NktHjSHE7GS2kHA/viewform?usp=preview" target="_blank" rel="noopener noreferrer">Open registration form ↗</a></div></article>
+            <article class="update-card registration-card"><span class="update-icon" aria-hidden="true">◎</span><div><h3>Registration form</h3><p>Use the organizer-provided form to register your team.</p><a class="inline-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdBRbHuNW-BnVBuFQzCCVItr8xvBpSfuq_NktHjSHE7GS2kHA/viewform?usp=preview" target="_blank" rel="noopener noreferrer">Open registration form ↗</a></div></article>
         </section>
 
         <section class="contact-band" id="contact">
-            <div class="section-shell contact-inner"><div><p class="eyebrow">READY TO DROP IN?</p><h2>YOUR TEAM'S <span>UP NEXT.</span></h2><p>Free entry. Register your interest and watch this page for tournament updates.</p></div><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSdBRbHuNW-BnVBuFQzCCVItr8xvBpSfuq_NktHjSHE7GS2kHA/viewform?usp=preview" target="_blank" rel="noopener noreferrer">REGISTER YOUR TEAM <span aria-hidden="true">↗</span></a></div>
+            <div class="section-shell contact-inner">
+                <div><p class="eyebrow">CONTACT &amp; COMMUNITY</p><h2>STAY IN THE <span>LOOP.</span></h2><p>Registration form is currently linked. Official organizer contact and social accounts have not been provided yet; updates will be posted on this page.</p></div>
+                <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSdBRbHuNW-BnVBuFQzCCVItr8xvBpSfuq_NktHjSHE7GS2kHA/viewform?usp=preview" target="_blank" rel="noopener noreferrer">OPEN REGISTRATION FORM <span aria-hidden="true">↗</span></a>
+            </div>
         </section>
     </main>
 
     <footer class="site-footer">
         <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">BS</span><span class="brand-copy"><strong>BGMI <b>SHOWDOWN</b></strong><small>TOURNAMENT 2027</small></span></a>
         <p>Independent fan-made tournament website. Not affiliated with KRAFTON or BGMI.</p>
+        <a href="admin.html">ADMIN SIGN IN</a>
         <a href="#home">BACK TO TOP ↑</a>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
