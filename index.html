@@ -110,16 +110,18 @@
         <section class="leaderboard-section" id="leaderboard">
             <div class="section-shell">
                 <div class="section-heading">
-                    <div><p class="eyebrow">THE RACE TO THE TOP</p><h2>LEADERBOARD <span>PREVIEW</span></h2></div>
-                    <span class="badge badge-sample">SAMPLE DATA — NOT LIVE RESULTS</span>
+                    <div><p class="eyebrow">THE RACE TO THE TOP</p><h2>LIVE <span>LEADERBOARD</span></h2></div>
+                    <span class="badge badge-sample">VERIFIED RESULTS ONLY</span>
                 </div>
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th scope="col">RANK</th><th scope="col">TEAM</th><th scope="col">POINTS</th></tr></thead>
-                        <tbody><tr><td>01</td><td>Team Alpha <span class="sample-tag">SAMPLE</span></td><td>85</td></tr><tr><td>02</td><td>Team Bravo <span class="sample-tag">SAMPLE</span></td><td>70</td></tr><tr><td>03</td><td>Team Charlie <span class="sample-tag">SAMPLE</span></td><td>55</td></tr></tbody>
+                        <thead><tr><th scope="col">RANK</th><th scope="col">TEAM</th><th scope="col">MATCHES</th><th scope="col">PLACEMENT</th><th scope="col">KILLS</th><th scope="col">TOTAL</th></tr></thead>
+                        <tbody id="leaderboard-body"></tbody>
                     </table>
                 </div>
-                <p class="section-footnote">These illustrative scores are not match results. Verified online standings will appear after the leaderboard is connected.</p>
+                <p class="section-footnote" id="leaderboard-status" role="status" aria-live="polite">Loading live standings…</p>
+                <button class="button button-outline" id="leaderboard-retry" type="button" onclick="loadLeaderboard()" hidden>RETRY</button>
+                <p class="section-footnote">Only results marked verified by a tournament administrator appear here. Unverified and sample scores are not displayed as live standings.</p>
             </div>
         </section>
 
@@ -155,6 +157,8 @@
         <p>Independent fan-made tournament website. Not affiliated with KRAFTON or BGMI.</p>
         <a href="#home">BACK TO TOP ↑</a>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

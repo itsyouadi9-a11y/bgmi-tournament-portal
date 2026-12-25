@@ -53,6 +53,85 @@ function updateCountdown() {
     });
 }
 
+function setLeaderboardMessage(message, state) {
+    const status = document.getElementById("leaderboard-status");
+    const retry = document.getElementById("leaderboard-retry");
+    if (status) {
+        status.textContent = message;
+        status.dataset.state = state;
+    }
+    if (retry) retry.hidden = state !== "error";
+}
+
+function renderLeaderboard(rows) {
+    const body = document.getElementById("leaderboard-body");
+    if (!body) return;
+
+    if (!rows.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 6;
+        cell.textContent = "No verified match results have been published yet.";
+        row.append(cell);
+        body.replaceChildren(row);
+        setLeaderboardMessage("No verified results yet.", "empty");
+        return;
+    }
+
+    const tableRows = rows.map((team, index) => {
+        const row = document.createElement("tr");
+        [
+            String(index + 1).padStart(2, "0"),
+            team.team_name,
+            team.matches_played,
+            team.placement_points,
+            team.kill_points,
+            team.total_points
+        ].forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = String(value);
+            row.append(cell);
+        });
+        return row;
+    });
+
+    body.replaceChildren(...tableRows);
+    setLeaderboardMessage("Showing verified results from Supabase.", "loaded");
+}
+
+async function loadLeaderboard() {
+    const body = document.getElementById("leaderboard-body");
+    if (!body) return;
+    body.replaceChildren();
+    setLeaderboardMessage("Loading live standings…", "loading");
+
+    const config = window.SUPABASE_CONFIG;
+    if (!config || !config.url || !config.anonKey || config.url.includes("YOUR_PROJECT") || config.anonKey.includes("YOUR_")) {
+        setLeaderboardMessage("Supabase is not configured yet. Follow the setup steps to connect your project; no sample scores are shown.", "unconfigured");
+        return;
+    }
+
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        setLeaderboardMessage("The Supabase client could not load. Check your internet connection and retry.", "error");
+        return;
+    }
+
+    try {
+        const client = window.supabase.createClient(config.url, config.anonKey);
+        const { data, error } = await client
+            .from("leaderboard")
+            .select("team_name, matches_played, placement_points, kill_points, total_points")
+            .order("total_points", { ascending: false })
+            .order("team_name", { ascending: true });
+
+        if (error) throw error;
+        renderLeaderboard(data || []);
+    } catch (error) {
+        console.error("Leaderboard request failed:", error);
+        setLeaderboardMessage("Unable to load online standings. Check your Supabase setup or connection, then retry.", "error");
+    }
+}
+
 function saveAnnouncement() {
     const input = document.getElementById("announcement");
     const message = document.getElementById("admin-message");
@@ -80,3 +159,4 @@ function displayAnnouncement() {
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
 displayAnnouncement();
+loadLeaderboard();
