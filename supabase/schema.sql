@@ -156,7 +156,7 @@ select
     t.team_name,
     t.team_code,
     t.mode,
-    count(r.id)::integer as matches_played,
+    count(r.id) as matches_played,
     coalesce(sum(coalesce((s.placement_points ->> r.placement::text)::integer, 0)), 0)::integer as placement_points,
     coalesce(sum(r.kills * s.kill_points), 0)::integer as kill_points,
     (
