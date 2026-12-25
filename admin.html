@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b11">
+    <title>Admin Dashboard | BGMI Showdown 2027</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">BS</span><span class="brand-copy"><strong>BGMI <b>SHOWDOWN</b></strong><small>ADMIN DASHBOARD</small></span></a>
+        <a class="button button-small" href="index.html">VIEW TOURNAMENT</a>
+    </header>
+    <main class="admin-page section-shell">
+        <p class="eyebrow">PRIVATE ORGANIZER TOOLS</p>
+        <h1>ADMIN <span>DASHBOARD</span></h1>
+        <p class="admin-intro">Sign in with an administrator account added in Supabase. Public visitors cannot make changes; database policies enforce this even if someone bypasses this page.</p>
+
+        <section class="admin-card" aria-labelledby="login-heading">
+            <h2 id="login-heading">ADMIN SIGN IN</h2>
+            <form id="admin-login-form">
+                <label for="admin-email">Email</label>
+                <input id="admin-email" name="email" type="email" autocomplete="username" required>
+                <label for="admin-password">Password</label>
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="button" type="submit">SIGN IN</button>
+            </form>
+            <p id="admin-auth-status" role="status" aria-live="polite">Checking Supabase configuration…</p>
+        </section>
+
+        <div id="admin-tools" hidden>
+            <div class="admin-toolbar"><h2>TOURNAMENT MANAGEMENT</h2><button class="button button-outline" id="admin-sign-out" type="button">SIGN OUT</button></div>
+            <p id="admin-action-status" role="status" aria-live="polite"></p>
+
+            <section class="admin-card"><h2>TEAM INFORMATION</h2>
+                <label for="team-picker">Choose existing team to edit, or leave on New team</label><select id="team-picker"><option value="">New team</option></select>
+                <form id="team-form" class="admin-form-grid">
+                    <label>Team name<input id="team-name" maxlength="80" required></label>
+                    <label>Team ID / code<input id="team-code" maxlength="40" required></label>
+                    <label>Mode<select id="team-mode"><option value="squad">Squad</option><option value="duo">Duo</option></select></label>
+                    <div class="form-actions"><button class="button" type="submit">SAVE TEAM</button><button class="button button-danger" id="team-delete" type="button" hidden>DELETE TEAM</button></div>
+                </form>
+            </section>
+
+            <section class="admin-card"><h2>MATCH RESULTS</h2>
+                <label for="result-picker">Choose existing result to edit, or leave on New result</label><select id="result-picker"><option value="">New result</option></select>
+                <form id="result-form" class="admin-form-grid">
+                    <label>Team<select id="result-team" required></select></label>
+                    <label>Match number<input id="result-match-number" type="number" min="1" step="1" required></label>
+                    <label>Mode<select id="result-mode"><option value="squad">Squad</option><option value="duo">Duo</option></select></label>
+                    <label>Placement<input id="result-placement" type="number" min="1" step="1" required></label>
+                    <label>Kills<input id="result-kills" type="number" min="0" step="1" value="0" required></label>
+                    <label class="checkbox-label"><input id="result-verified" type="checkbox"> Mark result verified and visible publicly</label>
+                    <div class="form-actions"><button class="button" type="submit">SAVE RESULT</button><button class="button button-danger" id="result-delete" type="button" hidden>DELETE RESULT</button></div>
+                </form>
+            </section>
+
+            <section class="admin-card"><h2>SCORING CONFIGURATION</h2>
+                <p>Placement points use JSON keys for finishing places, for example <code>{"1": 15, "2": 12}</code>. These starter values are examples; set the rules announced to participants.</p>
+                <form id="scoring-form" class="admin-form-grid">
+                    <label>Points per kill<input id="kill-points" type="number" min="0" step="1" required></label>
+                    <label class="wide-field">Placement points JSON<textarea id="placement-points" rows="5" required></textarea></label>
+                    <button class="button" type="submit">SAVE SCORING</button>
+                </form>
+            </section>
+
+            <section class="admin-card"><h2>ANNOUNCEMENTS</h2>
+                <label for="announcement-picker">Choose an announcement to edit, or leave on New announcement</label><select id="announcement-picker"><option value="">New announcement</option></select>
+                <form id="announcement-form" class="admin-form-grid">
+                    <label>Title<input id="announcement-title" maxlength="120" required></label>
+                    <label>Category<select id="announcement-category"><option>match update</option><option>schedule change</option><option>result</option><option>notice</option></select></label>
+                    <label class="wide-field">Message<textarea id="announcement-body" maxlength="4000" rows="4" required></textarea></label>
+                    <label class="checkbox-label"><input id="announcement-published" type="checkbox"> Publish this announcement</label>
+                    <div class="form-actions"><button class="button" type="submit">SAVE ANNOUNCEMENT</button><button class="button button-danger" id="announcement-delete" type="button" hidden>DELETE ANNOUNCEMENT</button></div>
+                </form>
+            </section>
+
+            <section class="admin-card"><h2>EVENT SCHEDULE</h2>
+                <label for="schedule-picker">Choose an item to edit, or leave on New schedule item</label><select id="schedule-picker"><option value="">New schedule item</option></select>
+                <form id="schedule-form" class="admin-form-grid">
+                    <label>Title<input id="schedule-title" maxlength="120" required></label>
+                    <label>Date and time<input id="schedule-starts-at" type="datetime-local" required></label>
+                    <label>Display order<input id="schedule-order" type="number" step="1" value="0" required></label>
+                    <label class="wide-field">Details<textarea id="schedule-details" rows="3"></textarea></label>
+                    <label class="checkbox-label"><input id="schedule-published" type="checkbox"> Publish this schedule item</label>
+                    <div class="form-actions"><button class="button" type="submit">SAVE SCHEDULE ITEM</button><button class="button button-danger" id="schedule-delete" type="button" hidden>DELETE SCHEDULE ITEM</button></div>
+                </form>
+            </section>
+
+            <section class="admin-card"><h2>TOURNAMENT COUNTDOWN</h2>
+                <form id="tournament-settings-form" class="admin-form-grid">
+                    <label>Starts at<input id="tournament-starts-at" type="datetime-local" required></label>
+                    <label>Ends at<input id="tournament-ends-at" type="datetime-local" required></label>
+                    <button class="button" type="submit">SAVE EVENT TIMES</button>
+                </form>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer"><a href="index.html">← BACK TO TOURNAMENT</a><p>Administrator writes are protected by Supabase authentication and row-level security.</p></footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

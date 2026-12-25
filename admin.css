@@ -1,0 +1,32 @@
+.admin-page { padding-block: 54px 80px; }
+.admin-page > h1 { margin: 0; font: 900 clamp(48px, 8vw, 78px)/.95 var(--display); }
+.admin-page > h1 span { color: var(--orange); }
+.admin-intro { max-width: 720px; margin: 14px 0 30px; color: var(--muted); font-size: 13px; }
+.admin-card { margin: 18px 0; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); background: var(--surface); }
+.admin-card h2, .admin-toolbar h2 { margin: 0 0 18px; color: var(--orange); font: 700 25px var(--display); letter-spacing: .5px; }
+.admin-card p { color: var(--muted); font-size: 12px; }
+.admin-card label { display: grid; gap: 7px; color: #d7d9de; font-size: 11px; font-weight: 700; }
+.admin-card input:not([type="checkbox"]), .admin-card select, .admin-card textarea { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #3a414e; border-radius: 2px; background: #0b0e14; color: var(--text); font: 12px var(--body); }
+.admin-card textarea { resize: vertical; }
+.admin-card input:focus, .admin-card select:focus, .admin-card textarea:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.admin-card form { display: grid; gap: 13px; max-width: 520px; }
+.admin-card form > .button { justify-self: start; }
+.admin-card .admin-form-grid { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.admin-form-grid .wide-field, .admin-form-grid .form-actions { grid-column: 1 / -1; }
+.checkbox-label { display: flex !important; align-items: center; grid-template-columns: auto 1fr; }
+.checkbox-label input { width: 18px; height: 18px; accent-color: var(--orange); }
+.form-actions, .admin-toolbar { display: flex; align-items: center; gap: 10px; }
+.admin-toolbar { justify-content: space-between; margin-block: 34px 14px; }
+.admin-toolbar h2 { margin: 0; }
+.button-danger { border-color: #ef4e58; background: transparent; color: #ff777d; box-shadow: none; }
+.button-danger:hover { background: rgba(239, 78, 88, .12); }
+#admin-auth-status, #admin-action-status { min-height: 20px; color: var(--muted); }
+#admin-action-status { position: sticky; z-index: 4; top: 76px; padding: 9px 12px; background: #11151e; }
+code { color: var(--orange); }
+@media (max-width: 600px) {
+    .admin-page { padding-block: 36px 55px; }
+    .admin-card .admin-form-grid { grid-template-columns: 1fr; }
+    .admin-form-grid .wide-field, .admin-form-grid .form-actions { grid-column: auto; }
+    .form-actions { flex-wrap: wrap; }
+    .admin-toolbar { align-items: flex-start; }
+}

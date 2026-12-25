@@ -1,6 +1,7 @@
--- BGMI Showdown public leaderboard foundation.
--- Run this file once in Supabase Dashboard > SQL Editor > New query.
--- Starter scoring values below are examples; decide and configure final scoring before matches.
+-- BGMI Showdown database schema.
+-- Run in Supabase SQL Editor. Starter scoring values are examples; decide final scoring before matches.
+-- After creating the first admin user in Supabase Authentication, copy their user UUID and run:
+-- insert into public.admin_users (user_id) values ('AUTH_USER_UUID') on conflict do nothing;
 
 create table if not exists public.teams (
     id uuid primary key default gen_random_uuid(),
@@ -41,30 +42,111 @@ create table if not exists public.match_results (
     unique (match_id, team_id)
 );
 
+create table if not exists public.admin_users (
+    user_id uuid primary key references auth.users(id) on delete cascade,
+    added_at timestamptz not null default now()
+);
+
+create table if not exists public.announcements (
+    id uuid primary key default gen_random_uuid(),
+    title text not null check (length(trim(title)) between 1 and 120),
+    category text not null check (category in ('match update', 'schedule change', 'result', 'notice')),
+    body text not null check (length(trim(body)) between 1 and 4000),
+    is_published boolean not null default false,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+);
+
+create table if not exists public.schedule_items (
+    id uuid primary key default gen_random_uuid(),
+    title text not null check (length(trim(title)) between 1 and 120),
+    details text not null default '',
+    starts_at timestamptz not null,
+    sort_order integer not null default 0,
+    is_published boolean not null default false,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+);
+
+create table if not exists public.tournament_settings (
+    id smallint primary key check (id = 1),
+    starts_at timestamptz not null,
+    ends_at timestamptz not null check (ends_at > starts_at),
+    updated_at timestamptz not null default now()
+);
+
+insert into public.tournament_settings (id, starts_at, ends_at)
+values (1, '2027-01-10 14:00:00+05:30', '2027-01-10 18:00:00+05:30')
+on conflict (id) do nothing;
+
+create or replace function public.is_tournament_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, auth
+as $$
+    select exists (
+        select 1 from public.admin_users
+        where user_id = (select auth.uid())
+    );
+$$;
+
+revoke all on function public.is_tournament_admin() from public;
+grant execute on function public.is_tournament_admin() to authenticated;
+
 alter table public.teams enable row level security;
 alter table public.matches enable row level security;
 alter table public.scoring_settings enable row level security;
 alter table public.match_results enable row level security;
+alter table public.admin_users enable row level security;
+alter table public.announcements enable row level security;
+alter table public.schedule_items enable row level security;
+alter table public.tournament_settings enable row level security;
 
 drop policy if exists "Public can read teams" on public.teams;
-create policy "Public can read teams" on public.teams
-    for select to anon, authenticated using (true);
+create policy "Public can read teams" on public.teams for select to anon, authenticated using (true);
+drop policy if exists "Admins manage teams" on public.teams;
+create policy "Admins manage teams" on public.teams for all to authenticated using (public.is_tournament_admin()) with check (public.is_tournament_admin());
 
 drop policy if exists "Public can read matches" on public.matches;
-create policy "Public can read matches" on public.matches
-    for select to anon, authenticated using (true);
+create policy "Public can read matches" on public.matches for select to anon, authenticated using (true);
+drop policy if exists "Admins manage matches" on public.matches;
+create policy "Admins manage matches" on public.matches for all to authenticated using (public.is_tournament_admin()) with check (public.is_tournament_admin());
 
 drop policy if exists "Public can read scoring settings" on public.scoring_settings;
-create policy "Public can read scoring settings" on public.scoring_settings
-    for select to anon, authenticated using (true);
+create policy "Public can read scoring settings" on public.scoring_settings for select to anon, authenticated using (true);
+drop policy if exists "Admins manage scoring settings" on public.scoring_settings;
+create policy "Admins manage scoring settings" on public.scoring_settings for all to authenticated using (public.is_tournament_admin()) with check (public.is_tournament_admin());
 
 drop policy if exists "Public can read verified results only" on public.match_results;
-create policy "Public can read verified results only" on public.match_results
-    for select to anon, authenticated using (is_verified = true);
+create policy "Public can read verified results only" on public.match_results for select to anon, authenticated using (is_verified = true);
+drop policy if exists "Admins manage match results" on public.match_results;
+create policy "Admins manage match results" on public.match_results for all to authenticated using (public.is_tournament_admin()) with check (public.is_tournament_admin());
 
-revoke all on public.teams, public.matches, public.scoring_settings, public.match_results from anon, authenticated;
-grant select on public.teams, public.matches, public.scoring_settings, public.match_results to anon, authenticated;
-revoke insert, update, delete on public.teams, public.matches, public.scoring_settings, public.match_results from anon, authenticated;
+drop policy if exists "Admins can read their own allowlist row" on public.admin_users;
+create policy "Admins can read their own allowlist row" on public.admin_users for select to authenticated using (user_id = (select auth.uid()));
+
+drop policy if exists "Public can read published announcements" on public.announcements;
+create policy "Public can read published announcements" on public.announcements for select to anon, authenticated using (is_published = true);
+drop policy if exists "Admins manage announcements" on public.announcements;
+create policy "Admins manage announcements" on public.announcements for all to authenticated using (public.is_tournament_admin()) with check (public.is_tournament_admin());
+
+drop policy if exists "Public can read published schedule" on public.schedule_items;
+create policy "Public can read published schedule" on public.schedule_items for select to anon, authenticated using (is_published = true);
+drop policy if exists "Admins manage schedule" on public.schedule_items;
+create policy "Admins manage schedule" on public.schedule_items for all to authenticated using (public.is_tournament_admin()) with check (public.is_tournament_admin());
+
+drop policy if exists "Public can read tournament settings" on public.tournament_settings;
+create policy "Public can read tournament settings" on public.tournament_settings for select to anon, authenticated using (true);
+drop policy if exists "Admins manage tournament settings" on public.tournament_settings;
+create policy "Admins manage tournament settings" on public.tournament_settings for all to authenticated using (public.is_tournament_admin()) with check (public.is_tournament_admin());
+
+revoke all on public.teams, public.matches, public.scoring_settings, public.match_results, public.admin_users, public.announcements, public.schedule_items, public.tournament_settings from anon, authenticated;
+grant select on public.teams, public.matches, public.scoring_settings, public.match_results, public.announcements, public.schedule_items, public.tournament_settings to anon, authenticated;
+grant insert, update, delete on public.teams, public.matches, public.scoring_settings, public.match_results, public.announcements, public.schedule_items, public.tournament_settings to authenticated;
+revoke insert, update, delete on public.teams, public.matches, public.scoring_settings, public.match_results, public.admin_users, public.announcements, public.schedule_items, public.tournament_settings from anon;
+grant select on public.admin_users to authenticated;
 
 create or replace view public.leaderboard
 with (security_invoker = true)
