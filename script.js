@@ -91,18 +91,22 @@ function setTournamentTimes(settings) {
 }
 
 async function loadTournamentTimes() {
+    const status = document.getElementById("event-config-status");
     const client = configuredSupabaseClient();
-    if (!client) return;
+    if (!client) {
+        if (status) status.textContent = "Showing the default event time; connect Supabase to manage it online.";
+        return;
+    }
     try {
         const { data, error } = await client.from("tournament_settings").select("starts_at, ends_at").eq("id", 1).maybeSingle();
         if (error) throw error;
         if (data) {
             setTournamentTimes(data);
-            document.getElementById("event-config-status").textContent = "Event time set by tournament administrators.";
+            if (status) status.textContent = "Event time set by tournament administrators.";
         }
     } catch (error) {
         console.error("Could not load tournament times:", error);
-        document.getElementById("event-config-status").textContent = "Showing the default event time; online settings could not be loaded.";
+        if (status) status.textContent = "Showing the default event time; online settings could not be loaded.";
     }
 }
 
